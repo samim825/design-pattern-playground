@@ -15,6 +15,7 @@ import { interpreter } from './interpreter'
 import { iterator } from './iterator'
 import { mediator } from './mediator'
 import { memento } from './memento'
+import { observer } from './observer'
 import { prototype } from './prototype'
 import { proxy } from './proxy'
 import { singleton } from './singleton'
@@ -43,6 +44,7 @@ export const patterns: PatternDefinition[] = [
   iterator,
   mediator,
   memento,
+  observer,
   strategy,
 ]
 
