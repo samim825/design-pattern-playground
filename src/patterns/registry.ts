@@ -19,6 +19,7 @@ import { observer } from './observer'
 import { prototype } from './prototype'
 import { proxy } from './proxy'
 import { singleton } from './singleton'
+import { statePattern } from './state'
 import { strategy } from './strategy'
 
 /**
@@ -45,6 +46,7 @@ export const patterns: PatternDefinition[] = [
   mediator,
   memento,
   observer,
+  statePattern,
   strategy,
 ]
 
