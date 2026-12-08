@@ -21,6 +21,7 @@ import { proxy } from './proxy'
 import { singleton } from './singleton'
 import { statePattern } from './state'
 import { strategy } from './strategy'
+import { templateMethod } from './template-method'
 
 /**
  * Every BUILT pattern, in sidebar order. To add one: create src/patterns/<id>/,
@@ -48,6 +49,7 @@ export const patterns: PatternDefinition[] = [
   observer,
   statePattern,
   strategy,
+  templateMethod,
 ]
 
 export function getPattern(id: string | undefined): PatternDefinition | undefined {
