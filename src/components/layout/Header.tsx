@@ -1,18 +1,16 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
+import { useLearnerProgress } from '@/hooks/useLearnerProgress'
 import { useLang } from '@/i18n'
 import { formatNumber } from '@/lib/format'
-import { getNavEntries } from '@/patterns/registry'
 import { LanguageToggle } from '../LanguageToggle'
 import { ThemeToggle } from '../ThemeToggle'
 import { LogoIcon, MenuIcon } from '../ui/icons'
 
-const entries = getNavEntries()
-const built = entries.filter((e) => e.available).length
-
 export function Header({ onOpenMenu }: { onOpenMenu: () => void }) {
   const { t } = useTranslation()
   const lang = useLang()
+  const { done, total } = useLearnerProgress()
   return (
     <header className="sticky top-0 z-30">
       <div className="rickshaw-strip h-1.5" aria-hidden="true" />
@@ -39,14 +37,15 @@ export function Header({ onOpenMenu }: { onOpenMenu: () => void }) {
           <div className="ml-auto flex items-center gap-2">
             <div
               className="hidden items-center gap-2 rounded-full border-2 border-[#2b1d16] bg-mustard px-3 py-1 text-xs font-bold text-on-accent md:flex"
-              title={t('nav.progress', { built: formatNumber(built, lang), total: formatNumber(entries.length, lang) })}
+              title={t('nav.progress', { done: formatNumber(done, lang), total: formatNumber(total, lang) })}
             >
-              <span aria-hidden="true">♟️</span>
-              <span className="tabular-nums">
-                {formatNumber(built, lang)}/{formatNumber(entries.length, lang)}
+              <span aria-hidden="true">🏆</span>
+              <span className="sr-only">{t('nav.progress', { done: formatNumber(done, lang), total: formatNumber(total, lang) })}</span>
+              <span className="tabular-nums" aria-hidden="true">
+                {formatNumber(done, lang)}/{formatNumber(total, lang)}
               </span>
               <span className="h-1.5 w-16 overflow-hidden rounded-full bg-[#2b1d16]/20">
-                <span className="block h-full rounded-full bg-[#2b1d16]" style={{ width: `${(built / entries.length) * 100}%` }} />
+                <span className="block h-full rounded-full bg-[#2b1d16]" style={{ width: `${(done / total) * 100}%` }} />
               </span>
             </div>
             <LanguageToggle />

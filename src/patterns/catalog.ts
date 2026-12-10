@@ -9,8 +9,8 @@ export interface CatalogEntry {
 }
 
 /**
- * The 23 classic Gang-of-Four patterns. Anything here that is NOT in
- * registry.ts shows in the sidebar as "Coming soon".
+ * The 23 classic Gang-of-Four patterns: ids, categories, icons and order.
+ * Every one is built (see registry.ts); this list is the reference for them.
  */
 export const catalog: CatalogEntry[] = [
   { id: 'factory-method', name: 'Factory Method', category: 'creational', icon: '🏭' },

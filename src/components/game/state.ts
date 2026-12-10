@@ -17,6 +17,9 @@ export interface GameProgress {
   stars: Partial<Record<Level, number>>
   coins: number
 }
+/** Fired on window after a game saves, so progress shown elsewhere (header, sidebar) updates. */
+export const PROGRESS_EVENT = 'dpp-progress'
+
 const FRESH: GameProgress = { unlocked: 1, stars: {}, coins: 0 }
 
 function load(key: string): GameProgress {
@@ -36,6 +39,7 @@ export function useGameProgress(storageKey: string) {
   useEffect(() => {
     try {
       localStorage.setItem(storageKey, JSON.stringify(progress))
+      window.dispatchEvent(new Event(PROGRESS_EVENT))
     } catch {
       // storage unavailable: progress lasts for this visit only
     }

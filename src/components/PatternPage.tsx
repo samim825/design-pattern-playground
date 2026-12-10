@@ -28,6 +28,16 @@ export function PatternPage({ pattern }: { pattern: PatternDefinition }) {
   const codeLang = pattern.code[savedCodeLang] ? savedCodeLang : CODE_LANGS[0].id
   const code = pattern.code[codeLang] ?? pattern.code.java
 
+  // Name the browser tab after the pattern (history, bookmarks, shared links), then restore it.
+  const appName = t('app.name')
+  useEffect(() => {
+    const previous = document.title
+    document.title = `${content.title} · ${appName}`
+    return () => {
+      document.title = previous
+    }
+  }, [content.title, appName])
+
   const prepared = useMemo(
     () => ({
       main: prepareCode(code.main.source, content.codeComments),

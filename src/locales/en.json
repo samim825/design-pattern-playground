@@ -9,8 +9,9 @@
     "patterns": "Patterns",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "soon": "Soon",
-    "progress": "{{built}} of {{total}} patterns ready"
+    "progress": "{{done}} of {{total}} patterns finished",
+    "categoryProgress": "{{done}} of {{total}} finished",
+    "stars": "{{stars}} of 9 stars"
   },
   "category": {
     "creational": "Creational",
@@ -46,14 +47,18 @@
       "title": "How each pattern page works",
       "steps": [
         { "title": "Read the story", "body": "A relatable, real-world problem — the kind you meet at work." },
-        { "title": "Play with it", "body": "Click, choose and run. Watch objects and messages move around." },
+        { "title": "Play 3 levels", "body": "Do the job without the pattern, then with it, then extend it with a new class. Wrong answers explain why." },
         { "title": "Follow the code", "body": "The line that is “running” lights up in sync with the animation." },
         { "title": "Compare before & after", "body": "The messy version next to the clean one — and why it matters." }
       ]
     },
     "tip": "Tip: switch to বাংলা from the header any time. Code stays in English; only the comments are translated.",
-    "available": "Available now",
-    "comingCount": "{{formatted}} more patterns are on the way."
+    "continue": "Continue with {{name}}",
+    "replay": "All done! Replay {{name}}",
+    "progress": "You have finished {{done}} of {{total}} patterns.",
+    "all": "All {{total}} patterns",
+    "allBody": "Each one is a 3-level game. Your stars are saved in this browser.",
+    "notStarted": "Not played yet"
   },
   "pattern": {
     "sections": {
@@ -87,11 +92,6 @@
       "without": "You are playing the version WITHOUT the pattern: this is the code that runs",
       "with": "New code you are adding: nothing above it was edited"
     }
-  },
-  "comingSoon": {
-    "title": "{{name}} is coming soon",
-    "body": "This pattern hasn't been built yet. In the meantime, try one that's ready:",
-    "back": "Back to home"
   },
   "notFound": {
     "title": "Page not found",
